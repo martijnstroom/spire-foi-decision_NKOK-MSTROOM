@@ -1,0 +1,987 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Spire @ NWO FoI 2026 — Decision Tool</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11.10.0/dist/mermaid.min.js" integrity="sha384-PY+AFiXLIHkR5jE4nk0JwPQQmmQlT4mJXFlgeT4jJeuARaBQBK+nSwwxzrPRAtUM" crossorigin="anonymous"></script>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f3ecda;
+  --paper: #fdfaf1;
+  --ink: #20180e;
+  --muted: #6a5d44;
+  --rule: #d8cdb1;
+  --rule-soft: #ebe2cc;
+  --burgundy: #6e2a2a;
+  --amber: #9a6300;
+  --amber-bg: #fceec0;
+  --amber-strong: #c08a17;
+  --forest: #355a35;
+  --forest-bg: #d8e7d3;
+  --ink-blue: #1d3a5f;
+  --ink-blue-bg: #d8e1ec;
+  --plum: #5a2671;
+  --plum-bg: #e9d8f0;
+  --serif: "Iowan Old Style", "Charter", "Source Serif Pro", Georgia, "Palatino Linotype", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: var(--sans);
+  color: var(--ink);
+  background:
+    radial-gradient(1200px 600px at 50% -200px, #f7f0dc 0%, var(--bg) 60%) fixed,
+    var(--bg);
+  margin: 0;
+  padding: 28px 24px;
+  line-height: 1.6;
+  font-size: 14px;
+}
+.wrap { max-width: 1040px; margin: 0 auto; }
+a { color: var(--ink-blue); text-decoration: none; border-bottom: 1px solid rgba(29,58,95,0.25); }
+a:hover { border-bottom-color: var(--ink-blue); }
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-bottom: 22px;
+  border-bottom: 2px solid var(--ink);
+  margin-bottom: 28px;
+  position: relative;
+}
+header::before {
+  content: "Spire · NWO Faculty of Impact 2026";
+  position: absolute;
+  top: -14px;
+  left: 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: var(--bg);
+  padding: 0 8px 0 0;
+}
+h1 {
+  font-family: var(--serif);
+  font-size: 30px;
+  font-weight: 700;
+  margin: 8px 0 6px 0;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  line-height: 1.15;
+}
+.sub { color: var(--muted); font-size: 13px; margin: 0; max-width: 540px; font-style: italic; }
+.status-block { text-align: right; }
+.status-pill {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 14px;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.s-pending { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-strong); }
+.countdown { font-family: var(--serif); font-size: 30px; font-weight: 700; color: var(--ink); margin-top: 8px; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.countdown small { font-family: var(--sans); font-size: 11px; font-weight: 500; color: var(--muted); display: block; margin-top: 2px; letter-spacing: 0.04em; font-style: italic; }
+h2 {
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: -0.005em;
+  color: var(--ink);
+  margin: 0 0 14px 0;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--rule);
+}
+h2::before {
+  content: "§";
+  font-style: italic;
+  color: var(--burgundy);
+  margin-right: 8px;
+  font-weight: 400;
+}
+section { margin-bottom: 34px; }
+
+/* ===== Intro note ===== */
+.intro-note {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-left: 5px solid var(--burgundy);
+  border-radius: 4px;
+  padding: 18px 22px;
+  margin-bottom: 28px;
+  font-size: 13.5px;
+  color: var(--ink);
+  line-height: 1.6;
+  position: relative;
+}
+.intro-note::after {
+  content: "";
+  position: absolute;
+  top: 8px; right: 8px; bottom: 8px;
+  width: 1px;
+  background: var(--rule-soft);
+}
+.intro-note .to {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--burgundy);
+  margin-bottom: 10px;
+  display: inline-block;
+}
+.intro-note .to::after {
+  content: ",";
+  font-weight: 400;
+}
+.intro-note p { margin: 0 0 8px 0; }
+.intro-note p:last-child { margin-bottom: 0; }
+.intro-note em { color: var(--muted); font-style: italic; }
+
+/* ===== Tiebreakers ===== */
+.tb-banner {
+  background: linear-gradient(180deg, #f8e3a8 0%, #fbf2d1 100%);
+  border: 2px solid var(--amber);
+  border-radius: 4px;
+  padding: 24px 26px;
+  margin-bottom: 32px;
+  box-shadow: 0 1px 0 var(--rule), 0 4px 24px rgba(154, 99, 0, 0.12);
+  position: relative;
+}
+.tb-banner::before {
+  content: "Read these first";
+  position: absolute;
+  top: -10px;
+  left: 22px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--amber);
+  background: var(--bg);
+  padding: 0 8px;
+}
+.tb-banner-title { display: none; }
+.tb-banner h2 {
+  font-family: var(--serif);
+  font-size: 26px;
+  font-weight: 700;
+  color: #3c2700;
+  border: none;
+  padding: 0;
+  margin: 0 0 6px 0;
+  letter-spacing: -0.01em;
+}
+.tb-banner h2::before { display: none; }
+.tb-banner-sub { font-size: 13.5px; color: #6a4a00; margin: 0 0 20px 0; font-style: italic; }
+.tb-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.tb {
+  background: var(--paper);
+  border: 1px solid var(--amber-strong);
+  border-radius: 4px;
+  padding: 18px 20px;
+}
+.tb-num {
+  font-family: var(--serif);
+  display: inline-flex;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--amber);
+  color: var(--paper);
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+.tb h3 { font-family: var(--serif); font-size: 18px; font-weight: 700; margin: 0 0 6px 0; color: var(--ink); letter-spacing: -0.005em; }
+.tb .q { font-size: 12.5px; font-style: italic; color: var(--muted); margin: 0 0 10px 0; line-height: 1.5; }
+.tb p { font-size: 13px; color: var(--ink); margin: 6px 0; line-height: 1.5; }
+.tb-verdict { display: flex; gap: 6px; margin-top: 12px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.tb-verdict .v { flex: 1; text-align: center; padding: 7px 4px; border-radius: 3px; }
+.tb-verdict .v.go { background: var(--forest-bg); color: var(--forest); }
+.tb-verdict .v.no { background: #f5dada; color: var(--burgundy); }
+
+/* ===== Substance cards ===== */
+.substance-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+.substance-card { background: var(--paper); border: 1px solid var(--rule); border-radius: 4px; padding: 16px 18px; }
+.substance-card.is { border-top: 4px solid var(--forest); }
+.substance-card.isnt { border-top: 4px solid var(--burgundy); }
+.substance-card.consequence { border-top: 4px solid var(--amber); }
+.substance-card h4 {
+  font-family: var(--serif);
+  font-style: italic;
+  margin: 0 0 10px 0;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  color: var(--ink);
+  text-transform: none;
+}
+.substance-card.is h4 { color: var(--forest); }
+.substance-card.isnt h4 { color: var(--burgundy); }
+.substance-card.consequence h4 { color: var(--amber); }
+.substance-card ul { padding-left: 18px; margin: 4px 0; font-size: 12.5px; }
+.substance-card li { margin: 6px 0; color: var(--ink); line-height: 1.5; }
+.substance-card li.bold { font-weight: 700; color: var(--ink); }
+
+/* ===== Supervisor cards ===== */
+.sup-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.sup-card { background: var(--paper); border: 1px solid var(--rule); border-radius: 4px; padding: 16px 18px; display: flex; flex-direction: column; }
+.sup-card.recommended { border: 2px solid var(--forest); }
+.sup-card h4 { font-family: var(--serif); margin: 0 0 4px 0; font-size: 17px; font-weight: 700; display: flex; align-items: baseline; gap: 6px; letter-spacing: -0.005em; }
+.sup-card h4 .rank { font-family: var(--sans); font-size: 11px; color: var(--muted); font-weight: 500; font-style: italic; }
+.sup-card .aff { font-size: 12px; color: var(--muted); margin-bottom: 10px; font-style: italic; }
+.sup-card .verdict { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 3px; display: inline-block; margin-bottom: 10px; align-self: flex-start; text-transform: uppercase; letter-spacing: 0.05em; }
+.sup-card .verdict.green { background: var(--forest-bg); color: var(--forest); }
+.sup-card .verdict.yellow { background: var(--amber-bg); color: var(--amber); }
+.sup-card .verdict.red { background: #f5dada; color: var(--burgundy); }
+.sup-card ul { padding-left: 18px; margin: 6px 0; font-size: 12px; color: var(--ink); }
+.sup-card li { margin: 4px 0; }
+.sup-card .pros { color: var(--forest); }
+.sup-card .cons { color: var(--burgundy); }
+
+/* ===== Issues ===== */
+.issue { background: var(--paper); border: 1px solid var(--rule); border-radius: 4px; margin-bottom: 8px; overflow: hidden; }
+.issue:hover { border-color: var(--muted); }
+.issue-head { display: flex; align-items: center; gap: 12px; padding: 12px 16px; cursor: pointer; user-select: none; }
+.issue-head:hover { background: var(--rule-soft); }
+.tag { display: inline-block; padding: 3px 8px; border-radius: 3px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; flex-shrink: 0; }
+.tag.blocker { background: #f5dada; color: var(--burgundy); }
+.tag.risk { background: var(--amber-bg); color: var(--amber); }
+.tag.resolved { background: var(--forest-bg); color: var(--forest); }
+.tag.info { background: var(--ink-blue-bg); color: var(--ink-blue); }
+.tag.major { background: var(--plum-bg); color: var(--plum); }
+.issue-title { flex-grow: 1; font-weight: 500; font-size: 14px; color: var(--ink); }
+.issue-id { color: var(--muted); font-size: 11px; font-weight: 500; margin-right: 4px; font-style: italic; }
+.chevron { color: var(--muted); transition: transform 0.15s; flex-shrink: 0; }
+.issue.open .chevron { transform: rotate(90deg); }
+.issue-body { max-height: 0; overflow: hidden; transition: max-height 0.25s ease; padding: 0 16px; }
+.issue.open .issue-body { max-height: 900px; padding: 8px 16px 14px 16px; border-top: 1px solid var(--rule-soft); }
+.issue-body p { margin: 8px 0; font-size: 13px; color: var(--ink); }
+.issue-body ul { font-size: 13px; padding-left: 18px; margin: 8px 0; }
+.issue-body li { margin: 4px 0; }
+.issue-body .label { font-family: var(--serif); font-style: italic; font-weight: 700; color: var(--burgundy); font-size: 13px; text-transform: none; letter-spacing: 0; margin-top: 12px; display: block; }
+.issue-body blockquote { margin: 10px 0; padding: 8px 14px; background: var(--bg); border-left: 3px solid var(--burgundy); font-size: 13px; color: var(--muted); font-family: var(--serif); font-style: italic; }
+
+/* ===== Actions ===== */
+.action-list { background: var(--paper); border: 1px solid var(--rule); border-radius: 4px; padding: 16px 20px; }
+.action { display: flex; align-items: flex-start; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--rule-soft); }
+.action:last-child { border-bottom: none; }
+.action-num { font-family: var(--serif); flex-shrink: 0; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: var(--paper); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; margin-top: 1px; }
+.action-body { flex-grow: 1; font-size: 13px; }
+.action-body strong { display: block; margin-bottom: 3px; color: var(--ink); font-family: var(--serif); font-size: 14px; font-weight: 700; }
+.action-body span { color: var(--muted); font-size: 12.5px; line-height: 1.5; display: block; }
+.cap-table { display: grid; grid-template-columns: 1fr auto auto; gap: 6px 14px; font-size: 13px; margin-top: 8px; }
+.cap-table > div:nth-child(3n+1) { color: var(--ink); }
+.cap-table > div:nth-child(3n+2) { color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; }
+.cap-table > div:nth-child(3n+3) { color: var(--burgundy); font-size: 12px; font-style: italic; }
+
+/* ===== Stage table ===== */
+.stage-table { width: 100%; border-collapse: collapse; font-size: 12.5px; background: var(--paper); border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; }
+.stage-table th, .stage-table td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--rule-soft); vertical-align: top; }
+.stage-table th { color: var(--muted); font-weight: 700; background: var(--bg); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; }
+.stage-table tr.section-row td { background: var(--rule-soft); font-family: var(--serif); font-style: italic; font-weight: 700; color: var(--burgundy); text-transform: none; letter-spacing: 0; font-size: 13px; }
+.stage-table td.eff { white-space: nowrap; color: var(--ink); font-variant-numeric: tabular-nums; }
+.stage-table td.who { white-space: nowrap; color: var(--muted); font-style: italic; }
+.stage-table tfoot td { font-weight: 700; background: var(--forest-bg); color: var(--forest); }
+
+/* ===== Gantt ===== */
+.gantt-wrap { background: var(--paper); border: 1px solid var(--rule); border-radius: 4px; padding: 18px 20px; overflow-x: auto; }
+.gantt-wrap pre.mermaid { background: transparent; margin: 0; padding: 0; text-align: center; font-family: inherit; min-width: 720px; }
+.gantt-legend { font-size: 11.5px; color: var(--muted); margin-top: 10px; text-align: center; font-style: italic; }
+
+/* ===== ELB ===== */
+.elb-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.elb-card { background: var(--paper); border: 1px solid var(--rule); border-radius: 4px; padding: 16px 18px; display: flex; flex-direction: column; }
+.elb-card.current { border: 2px solid var(--forest); }
+.elb-card h4 { font-family: var(--serif); margin: 0 0 4px 0; font-size: 16px; font-weight: 700; letter-spacing: -0.005em; }
+.elb-card .grant-meta { font-size: 11.5px; color: var(--muted); margin-bottom: 10px; font-style: italic; }
+.elb-row { display: grid; grid-template-columns: 80px 1fr; gap: 8px; font-size: 12px; padding: 6px 0; border-top: 1px solid var(--rule-soft); }
+.elb-row:first-of-type { border-top: none; }
+.elb-row .label { font-family: var(--serif); font-style: italic; color: var(--burgundy); font-weight: 700; font-size: 12px; text-transform: none; letter-spacing: 0; }
+.elb-row .val { color: var(--ink); line-height: 1.45; }
+.elb-bar-track { position: relative; height: 6px; background: var(--rule-soft); border-radius: 2px; margin: 4px 0 4px; }
+.elb-bar-fill { position: absolute; top: 0; left: 0; height: 100%; border-radius: 2px; }
+.elb-bar-fill.effort { background: var(--amber); }
+.elb-bar-fill.likely { background: var(--forest); }
+.elb-bar-fill.benefit { background: var(--ink-blue); }
+.elb-verdict { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--rule); font-size: 12.5px; color: var(--ink); flex-grow: 1; }
+.elb-verdict strong { display: block; font-family: var(--serif); font-style: italic; color: var(--burgundy); margin-bottom: 4px; font-size: 13px; text-transform: none; letter-spacing: 0; font-weight: 700; }
+
+/* ===== Doc links ===== */
+.struct-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 12px 0; background: var(--paper); border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; }
+.struct-table th, .struct-table td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--rule-soft); }
+.struct-table th { color: var(--muted); font-weight: 700; background: var(--bg); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; }
+.struct-table td.cap { color: var(--burgundy); font-variant-numeric: tabular-nums; white-space: nowrap; font-style: italic; }
+
+.doc-links { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 22px; margin-top: 10px; font-size: 13px; }
+.doc-links a { display: inline-block; padding: 2px 0; color: var(--ink-blue); }
+.doc-links .doc-group { font-family: var(--serif); font-style: italic; font-size: 13px; font-weight: 700; text-transform: none; letter-spacing: 0; color: var(--burgundy); grid-column: 1 / -1; margin-top: 10px; padding-bottom: 4px; border-bottom: 1px solid var(--rule); }
+
+footer { margin-top: 36px; padding-top: 16px; border-top: 2px solid var(--ink); color: var(--muted); font-size: 12px; font-style: italic; }
+@media (max-width: 760px) {
+  .sup-grid, .tb-grid, .substance-grid, .elb-grid, .doc-links { grid-template-columns: 1fr; }
+  header { flex-direction: column; }
+  .status-block { text-align: left; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div>
+    <h1>Spire @ NWO Faculty of Impact 2026</h1>
+    <p class="sub">Decision tool — last updated 18 May 2026. Reflects open conversations, not a final go/no-go.</p>
+  </div>
+  <div class="status-block">
+    <span class="status-pill s-pending">Decision pending</span>
+    <div class="countdown" id="countdown"></div>
+  </div>
+</header>
+
+<!-- ===================== INTRO NOTE FOR NILS ===================== -->
+<section class="intro-note">
+  <div class="to">For Nils</div>
+  <p>This is my working read on whether Spire should pursue NWO Faculty of Impact 2026. Same picture I'm using to decide, written out so we're looking at it together rather than from memory.</p>
+  <p>The three Go/No-Go tiebreakers below are where I'd most value your view — especially Tiebreaker 1 (can Spire really hold off commercial launch for 2.5 years) and the supervisor role given your 25% co-founder stake. Open Issues below the "Step 1 / Step 2" sections expand for the underlying detail.</p>
+  <p><em>Happy to talk through any of it. No conclusion drawn yet — I want your read before I commit.</em></p>
+</section>
+
+<!-- ===================== MAJOR GO / NO-GO TIEBREAKERS ===================== -->
+<section class="tb-banner">
+  <div class="tb-banner-title">Read these first</div>
+  <h2>Major Go / No-Go Tiebreakers</h2>
+  <p class="tb-banner-sub">Three decisions that decide commit vs. pass. Everything else can be worked around.</p>
+  <div class="tb-grid">
+    <div class="tb">
+      <div class="tb-num">1</div>
+      <h3>No revenue for 2.5 years</h3>
+      <div class="q">Can Spire afford to delay commercial launch to ~March 2029?</div>
+      <p>From today through fellowship end ≈ 33 months. Fellowship itself is 24 months pre-commercial; submission posture adds ~9 months.</p>
+      <p>If Spire's market window is closing (CSRD-driven S-in-ESG), this is the strongest reason to pass.</p>
+      <div class="tb-verdict">
+        <div class="v go">GO if delay is OK</div>
+        <div class="v no">NO if market urgent</div>
+      </div>
+    </div>
+    <div class="tb">
+      <div class="tb-num">2</div>
+      <h3>IP &amp; ownership conclusion</h3>
+      <div class="q">Will UM Holding's standard equity terms be acceptable to the current cap table?</div>
+      <p>NWO takes no IP. UM does — by default. Standard exit: UM Holding gets 5–15% in the Dutch spin-out for fellowship-period IP.</p>
+      <p>Current 50 / 25 / 25 (Martijn / Kok / HSAM) → ~45 / 22.5 / 22.5 / 10 with UM at 10%.</p>
+      <div class="tb-verdict">
+        <div class="v go">GO if terms OK</div>
+        <div class="v no">NO if too dilutive</div>
+      </div>
+    </div>
+    <div class="tb">
+      <div class="tb-num">3</div>
+      <h3>Contract + UM fixed costs</h3>
+      <div class="q">Will UM commit ≥0.8 FTE for 24 months, and bear the ~€50k Support fee?</div>
+      <p>Currently 0-hour at UM. Need SBE to confirm a temp UD / senior researcher slot for March 2027 – Feb 2029.</p>
+      <p>SBE also bears the ~€40–50k VU Amsterdam Support Programme fee + employer overhead + possible salary topup.</p>
+      <div class="tb-verdict">
+        <div class="v go">GO if SBE commits</div>
+        <div class="v no">NO if no firm offer</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== STEP 1: WHAT IT IS ===================== -->
+<section>
+<h2>Step 1 · what it is · what it isn't · direct consequences if we commit</h2>
+<div class="substance-grid">
+  <div class="substance-card is">
+    <h4>What FoI is</h4>
+    <ul>
+      <li class="bold">Personal grant of up to €210k over 24 months</li>
+      <li>Funds your salary at 0.8–1.0 FTE while you mature a pre-commercial research idea</li>
+      <li>Embedded at a Dutch knowledge institute (UM SBE in our case)</li>
+      <li>Includes structured FoI Support Programme run by VU Amsterdam — training, coaching, peer network</li>
+      <li>€15k for material costs (travel, conferences, prototypes, IP/legal advice within hourly cap)</li>
+      <li>Institutional credibility for the Dutch spin-out (UM behind it, Faculty of Impact label)</li>
+      <li>Direct path into Take-off / Demonstrator / Horizon follow-on instruments</li>
+    </ul>
+  </div>
+  <div class="substance-card isnt">
+    <h4>What FoI is not</h4>
+    <ul>
+      <li class="bold">Not a funding round for Spire</li>
+      <li>Not commercial-development money — pre-commercial only</li>
+      <li>Not a transfer of pre-existing Spire LLC IP to UM</li>
+      <li>Not a tenure-track commitment from SBE — only the 24-month appointment</li>
+      <li>Not enough to hire developers, infrastructure, or support staff at scale</li>
+      <li>Not paid consulting time for Athos / Spire — your 0.8 FTE belongs to UM</li>
+      <li class="bold">Not compatible with teaching, student supervision, admin, or unrelated research — your 0.8–1.0 FTE goes <em>entirely</em> to FoI work</li>
+      <li>Not a vehicle for Spire LLC sales — those would break the no-commercial-activity rule</li>
+    </ul>
+  </div>
+  <div class="substance-card consequence">
+    <h4>Direct consequences if we commit</h4>
+    <ul>
+      <li class="bold">2.5-year pre-commercial posture starts now</li>
+      <li class="bold">You commit fully to the FoI startup schedule — SBE releases you from teaching, supervision, admin duties, and any research not part of the FoI case study, for the full 24 months</li>
+      <li>Spire LLC sits dormant on revenue (sponsored research + fundraising still allowed)</li>
+      <li>New IP created at UM during fellowship flows via UM Holding spin-off route (5–15% equity in Dutch spin-out)</li>
+      <li>Nils Kok moves to scientific co-founder, NOT supervisor LoS signer</li>
+      <li>Brounen signs the supervisor LoS (Eichholtz fallback)</li>
+      <li>No paid consulting via Athos · no Spire LLC client work · no university teaching income on the side</li>
+      <li>UM bears ~€50k Support Programme fee + possible salary topup + overhead</li>
+      <li>Co-founders (Kok + HSAM) waive their right to a parallel FoI submission</li>
+      <li>UM nevenwerkzaamheden disclosure paperwork triggered for you and Kok</li>
+      <li>Earliest commercial launch of Dutch spin-out: ~March 2029</li>
+    </ul>
+  </div>
+</div>
+</section>
+
+<!-- ===================== STEP 2: OPEN ISSUES ===================== -->
+<section>
+<h2>Step 2 · all open issues — strategic + procedural</h2>
+
+<div class="issue">
+  <div class="issue-head" onclick="toggle(this)">
+    <span class="tag major">Tiebreaker 1</span><span class="issue-id">B14</span>
+    <span class="issue-title">No revenue for 2.5 years — strategic timing decision</span>
+    <span class="chevron">›</span>
+  </div>
+  <div class="issue-body">
+    <p>Hard constraint: from submission posture (May 2026) through fellowship end (Feb 2029), Spire LLC cannot sell product, take paid client work, or generate revenue. The fellowship itself is 24 months pre-commercial; the ~9 months between submission and fellowship start add a consistent pre-commercial framing window. Total ~2.5 years.</p>
+    <p class="label">The trade-off</p>
+    <p>If Spire is ready to commercialize <em>now or in 12 months</em>, FoI delays market entry by up to 2 years. With CSRD-driven S-in-ESG measurement heating up, that's a real cost. If Spire needs scientific maturation, IP work, peer review, and stakeholder pre-commercial discovery, the 24 months are valuable runway with institutional cover.</p>
+    <p class="label">What CAN fund work without breaking the no-revenue rule</p>
+    <ul>
+      <li>Harrison Street as sponsored-research partner paying UM directly — most natural, FoI-compatible.</li>
+      <li>EU Horizon, Interreg, EPRA, ZonMW grants on the academic side.</li>
+      <li>NWO Take-off / Demonstrator follow-on grants (on non-overlapping costs).</li>
+      <li>Spire LLC fundraising in preparation for post-Feb-2029 launch.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="issue">
+  <div class="issue-head" onclick="toggle(this)">
+    <span class="tag major">Tiebreaker 2</span><span class="issue-id">B13</span>
+    <span class="issue-title">IP ownership — UM gets *something*</span>
+    <span class="chevron">›</span>
+  </div>
+  <div class="issue-body">
+    <p>NWO takes no IP. UM does — by default. Three realistic structures:</p>
+    <ul>
+      <li><strong>Equity route (most common):</strong> UM Holding takes 5–15% in the Dutch spin-out for fellowship-period IP. Cap table 50/25/25 → ~45/22.5/22.5/10.</li>
+      <li><strong>License-back route:</strong> UM keeps formal IP; spin-out licenses on agreed terms.</li>
+      <li><strong>Minimal-new-IP route:</strong> structure fellowship work as refinement of pre-existing Spire LLC IP + academic outputs (papers) not IP-protectable. New IP at UM minimal.</li>
+    </ul>
+    <p>UM Holding conversation (this week) decides which structure applies.</p>
+  </div>
+</div>
+
+<div class="issue">
+  <div class="issue-head" onclick="toggle(this)">
+    <span class="tag major">Tiebreaker 3</span><span class="issue-id">B1+B-§6.1.1</span>
+    <span class="issue-title">Contract construction + UM fixed costs</span>
+    <span class="chevron">›</span>
+  </div>
+  <div class="issue-body">
+    <p class="label">Martijn's appointment</p>
+    <p>Currently on 0-hour at UM. Call §3.1 excludes 0-hour holders at submission. Three options: terminate the 0-hour before submission, SBE converts to small temporary contract, or confirm with NWO desk that 0-hour-now + future-FTE is admissible.</p>
+    <p>Target: ≥0.8 FTE temporary UD or senior researcher, March 2027 – Feb 2029, no commitment beyond. Includes a written release from teaching, supervision, admin, and unrelated research.</p>
+    <p class="label">UM fixed costs (cash to SBE, outside the grant)</p>
+    <ul>
+      <li><strong>~€40–50k</strong> Support Programme fee to VU Amsterdam (§6.1.1)</li>
+      <li><strong>Salary topup</strong> if costs exceed €210k cap</li>
+      <li><strong>Employer overhead</strong> (workspace, IT, admin)</li>
+    </ul>
+  </div>
+</div>
+
+<div class="issue">
+  <div class="issue-head" onclick="toggle(this)">
+    <span class="tag blocker">Blocker</span><span class="issue-id">B10</span>
+    <span class="issue-title">Kok's 25% Spire equity = supervisor conflict of interest</span>
+    <span class="chevron">›</span>
+  </div>
+  <div class="issue-body">
+    <p>Supervisor LoS certifies "scientific quality of the idea and quality of the applicant". Equity-holding supervisor endorses own investment → fails NWO COI standards. Resolution: Brounen (recommended) or Eichholtz signs LoS. Kok stays as scientific co-founder, disclosed openly.</p>
+  </div>
+</div>
+
+<div class="issue">
+  <div class="issue-head" onclick="toggle(this)">
+    <span class="tag risk">Risk</span><span class="issue-id">B15</span>
+    <span class="issue-title">Theme fit — Spire is preference-driven, not health-per-se</span>
+    <span class="chevron">›</span>
+  </div>
+  <div class="issue-body">
+    <p>No single NWO theme is a perfect fit for Spire — it's a cross-cutting social-S domain. Health &amp; Care is defensible: built environment + socio-economic health gap maps to NWO mission text. Requires careful framing.</p>
+    <p>Climate &amp; Energy and Circular Economy are weaker stretches. Preparing for Tomorrow's "Mobility and spatial planning in transition" theme is closer topical fit but a different programme entirely.</p>
+  </div>
+</div>
+
+<div class="issue">
+  <div class="issue-head" onclick="toggle(this)">
+    <span class="tag risk">Risk</span><span class="issue-id">B6</span>
+    <span class="issue-title">Spire LLC framing as "no commercial activity"</span>
+    <span class="chevron">›</span>
+  </div>
+  <div class="issue-body">
+    <p>CV lists "Founder and CEO Spire — Spire LLC US — 2022–present" + live spirerating.com portal. Frame in FoI documents as a holding / preparation vehicle with no functional product, no sales, no revenue. Pilots framed as academic + Harrison Street research collaboration, pre-incorporation as commercial entity.</p>
+    <p class="label">Factual checks needed</p>
+    <ul>
+      <li>Spire LLC must not have invoiced anyone for product or service</li>
+      <li>HSAM funding flowed to Athos / UM / personal — not to Spire LLC as product purchase</li>
+      <li>spirerating.com is a research / preparation portal, not a sold service</li>
+    </ul>
+  </div>
+</div>
+
+<div class="issue">
+  <div class="issue-head" onclick="toggle(this)">
+    <span class="tag risk">Risk</span><span class="issue-id">B11</span>
+    <span class="issue-title">UM Holding equity in Dutch spin-out (cap-table dilution)</span>
+    <span class="chevron">›</span>
+  </div>
+  <div class="issue-body">
+    <p>Standard 5–15% to UM Holding for fellowship-period IP transfer. Current cap table doesn't include UM. Indicative dilution at 10%:</p>
+    <div class="cap-table">
+      <div>Martijn</div><div>50%</div><div>→ ~45%</div>
+      <div>Nils Kok</div><div>25%</div><div>→ ~22.5%</div>
+      <div>Harrison Street</div><div>25%</div><div>→ ~22.5%</div>
+      <div>UM Holding</div><div>—</div><div>→ ~10%</div>
+    </div>
+    <p>Cap table is open to renegotiation, with HSAM dilution from post-FoI investors as an option. Term sheet conversation with UM Holding before fellowship start.</p>
+  </div>
+</div>
+
+<div class="issue">
+  <div class="issue-head" onclick="toggle(this)">
+    <span class="tag risk">Risk</span><span class="issue-id">B9</span>
+    <span class="issue-title">Co-founder waivers (Kok + HSAM)</span>
+    <span class="chevron">›</span>
+  </div>
+  <div class="issue-body">
+    <p>Call rule: "no more than one researcher may submit an FoI application for a proposed start-up or business idea". Short signed waiver from Kok and HSAM contact confirming Martijn is sole FoI 2026 applicant. Not a NWO-required annex but evidence to have on hand.</p>
+  </div>
+</div>
+
+<div class="issue">
+  <div class="issue-head" onclick="toggle(this)">
+    <span class="tag risk">Risk</span><span class="issue-id">B12</span>
+    <span class="issue-title">UM nevenwerkzaamheden — outside activity disclosure</span>
+    <span class="chevron">›</span>
+  </div>
+  <div class="issue-body">
+    <p>UM employees holding equity in outside companies need written disclosure + dean-level approval. Applies to Martijn (future UM appointment) and Kok (current UM employee). Standard, manageable, paperwork. Raise during UM Holding conversation.</p>
+  </div>
+</div>
+
+<div class="issue">
+  <div class="issue-head" onclick="toggle(this)">
+    <span class="tag risk">Risk</span><span class="issue-id">B7</span>
+    <span class="issue-title">3-minute video — SURFDrive / SURFFilesender required</span>
+    <span class="chevron">›</span>
+  </div>
+  <div class="issue-body">
+    <p>NWO call page explicitly requires SURFDrive or SURFFilesender hosting. Both need institute SURFconext credentials → another reason institute affiliation must land before video work. Vimeo / YouTube / Dropbox not acceptable.</p>
+  </div>
+</div>
+
+<div class="issue">
+  <div class="issue-head" onclick="toggle(this)">
+    <span class="tag info">Confirmed cost</span><span class="issue-id">§6.1.1</span>
+    <span class="issue-title">€40–50k Support Programme fee — paid by SBE</span>
+    <span class="chevron">›</span>
+  </div>
+  <div class="issue-body">
+    <p>Section 6.1.1: institute pays VU Amsterdam ~€40–50k over 24 months. Outside the NWO grant. 80% invoiced upfront, 20% reconciled at end. Real cash cost to SBE. Reflected in Tiebreaker 3.</p>
+  </div>
+</div>
+
+<div class="issue">
+  <div class="issue-head" onclick="toggle(this)">
+    <span class="tag resolved">Resolved</span><span class="issue-id">Templates</span>
+    <span class="issue-title">Official NWO templates downloaded</span>
+    <span class="chevron">›</span>
+  </div>
+  <div class="issue-body">
+    <p>All 5 official files are downloaded. Parsed structure available. Page caps locked: 3 + 3 + 2 = 8 pages substantive content + 100-word summary + references + abbreviations.</p>
+  </div>
+</div>
+
+<div class="issue">
+  <div class="issue-head" onclick="toggle(this)">
+    <span class="tag resolved">Resolved</span><span class="issue-id">B5</span>
+    <span class="issue-title">Postdoc completed — eligibility OK</span>
+    <span class="chevron">›</span>
+  </div>
+  <div class="issue-body">
+    <p>UM SBE Finance postdoc 2022–2025, completed. Eligible as a former postdoc.</p>
+  </div>
+</div>
+</section>
+
+<!-- ===================== SUPERVISOR OPTIONS ===================== -->
+<section>
+<h2>Supervisor options</h2>
+<div class="sup-grid">
+  <div class="sup-card recommended">
+    <h4>Dirk Brounen <span class="rank">#1 recommended</span></h4>
+    <div class="aff">Maastricht University · close-knit to SRE group</div>
+    <span class="verdict green">Clean fit</span>
+    <ul>
+      <li class="pros">+ EPRA-funded co-PI in 2024 (Disentangling Impact Ambitions)</li>
+      <li class="pros">+ No Spire equity → no COI</li>
+      <li class="pros">+ Established real-estate research record</li>
+      <li class="pros">+ Within the SBE Sustainable Real Estate orbit; comparable to Eichholtz</li>
+      <li class="pros">+ Host institute stays Maastricht — no chain restart</li>
+    </ul>
+    <p style="font-size:11px;color:#666;margin-top:auto;">User's preferred supervisor. Cleanest path among the three options.</p>
+  </div>
+  <div class="sup-card">
+    <h4>Piet Eichholtz <span class="rank">#2 fallback</span></h4>
+    <div class="aff">Maastricht · SBE · Sustainable Real Estate</div>
+    <span class="verdict green">Also clean</span>
+    <ul>
+      <li class="pros">+ Co-author on 2024 PLOS ONE paper + earlier works</li>
+      <li class="pros">+ Same SRE group at SBE Maastricht</li>
+      <li class="pros">+ No Spire equity → no COI</li>
+      <li class="pros">+ Already familiar with the methodology</li>
+      <li class="cons">− Less involved day-to-day than Kok</li>
+    </ul>
+    <p style="font-size:11px;color:#666;margin-top:auto;">Equally COI-clean. Use only if Brounen route stalls.</p>
+  </div>
+  <div class="sup-card">
+    <h4>Nils Kok <span class="rank">#3 not recommended</span></h4>
+    <div class="aff">Maastricht · SBE · Sustainable Real Estate</div>
+    <span class="verdict red">COI — supervisor role</span>
+    <ul>
+      <li class="pros">+ Deepest working relationship</li>
+      <li class="pros">+ Co-author on 2024 PLOS ONE paper</li>
+      <li class="cons">− Holds 25% Spire equity → procedural conflict</li>
+      <li class="cons">− Supervisor LoS attests "scientific quality" of own investment</li>
+      <li class="cons">− NWO COI standards almost certainly reject</li>
+    </ul>
+    <p style="font-size:11px;color:#666;margin-top:auto;">Stays as scientific co-founder regardless — just not the supervisor LoS signer.</p>
+  </div>
+</div>
+</section>
+
+<!-- ===================== THIS WEEK ACTIONS ===================== -->
+<section>
+<h2>This week — decision sequence</h2>
+<div class="action-list">
+  <div class="action">
+    <div class="action-num">1</div>
+    <div class="action-body">
+      <strong>Tue 19 May — send exploratory email to Dirk Brounen · 30 min</strong>
+      <span>Lead with the Kok-COI pivot framing: Brounen as supervisor LoS signer; Kok stays as scientific co-founder. Ask for a 20-min call this week.</span>
+    </div>
+  </div>
+  <div class="action">
+    <div class="action-num">2</div>
+    <div class="action-body">
+      <strong>Wed–Thu — Brounen call · 20 min</strong>
+      <span>Goal: supervisor commitment by Wed/Thu evening. Get UM Holding contact pointer + dept director routing.</span>
+    </div>
+  </div>
+  <div class="action">
+    <div class="action-num">3</div>
+    <div class="action-body">
+      <strong>Wed–Thu — UM Holding / Brightlands call · 30 min</strong>
+      <span>Scope: standard equity range, IP separation for pre-existing Spire LLC vs new Dutch spin-out, nevenwerkzaamheden handling. Resolves Tiebreaker 2.</span>
+    </div>
+  </div>
+  <div class="action">
+    <div class="action-num">4</div>
+    <div class="action-body">
+      <strong>Thu–Fri — SBE dept director conversation · 20 min</strong>
+      <span>Resolves Tiebreaker 3. Ask for ≥0.8 FTE temporary UD / senior researcher appointment for 24 months, no commitment beyond, with written release from teaching, supervision, admin, and unrelated research. Confirm awareness of §6.1 (~€50k Support Programme fee).</span>
+    </div>
+  </div>
+  <div class="action">
+    <div class="action-num">5</div>
+    <div class="action-body">
+      <strong>Fri 22 May — commit / pass decision</strong>
+      <span>If all three tiebreakers land GO: full drafting sprint Fri–Mon, submit Mon 25 May. If any one lands NO: walk away cleanly. Fallback grants in section below.</span>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ===================== EXPECTED TIME PER STAGE ===================== -->
+<section>
+<h2>Expected time per remaining stage (if commit)</h2>
+<table class="stage-table">
+  <thead>
+    <tr><th>Stage</th><th>Owner</th><th>Active time</th><th>Calendar time</th></tr>
+  </thead>
+  <tbody>
+    <tr class="section-row"><td colspan="4">Tue 19 May — prep work</td></tr>
+    <tr><td>Draft + send Brounen email</td><td class="who">Martijn</td><td class="eff">30 min</td><td class="eff">Tue morning</td></tr>
+    <tr><td>Create ISAAC account + verify UM is registered</td><td class="who">Martijn</td><td class="eff">1 h</td><td class="eff">Tue</td></tr>
+    <tr><td>Re-read application form template; mark drafts we already have</td><td class="who">Martijn</td><td class="eff">1 h</td><td class="eff">Tue</td></tr>
+    <tr class="section-row"><td colspan="4">Wed–Thu 20–21 May — three conversations</td></tr>
+    <tr><td>Brounen supervisor call</td><td class="who">Martijn + Brounen</td><td class="eff">20 min</td><td class="eff">Wed–Thu</td></tr>
+    <tr><td>UM Holding / Brightlands scoping call</td><td class="who">Martijn + UMH</td><td class="eff">30 min</td><td class="eff">Wed–Thu</td></tr>
+    <tr><td>SBE dept director conversation</td><td class="who">Martijn + dept dir</td><td class="eff">20 min</td><td class="eff">Thu–Fri</td></tr>
+    <tr class="section-row"><td colspan="4">Fri 22 May — decision + drafting starts</td></tr>
+    <tr><td>Commit / pass decision (after the three calls)</td><td class="who">Martijn</td><td class="eff">—</td><td class="eff">Fri morning</td></tr>
+    <tr><td>If commit — draft Section 1 (Quality of idea, 3 pages)</td><td class="who">Martijn</td><td class="eff">3–4 h</td><td class="eff">Fri afternoon</td></tr>
+    <tr><td>Dispatch LoS to Brounen / dept director / UM Holding</td><td class="who">Martijn (async)</td><td class="eff">30 min</td><td class="eff">Fri</td></tr>
+    <tr class="section-row"><td colspan="4">Sat 23 May — drafting complete</td></tr>
+    <tr><td>Draft Section 2 (Societal impact, 3 pages)</td><td class="who">Martijn</td><td class="eff">3–4 h</td><td class="eff">Sat morning</td></tr>
+    <tr><td>Draft Section 5 (Quality of applicant, 2 pages) — refactor existing draft</td><td class="who">Martijn</td><td class="eff">2 h</td><td class="eff">Sat afternoon</td></tr>
+    <tr><td>Summary (100 words) + references + abbreviations</td><td class="who">Martijn</td><td class="eff">1 h</td><td class="eff">Sat afternoon</td></tr>
+    <tr><td>Fill NWO budget xlsx, validate rates</td><td class="who">Martijn</td><td class="eff">1–2 h</td><td class="eff">Sat</td></tr>
+    <tr><td>Video script — 3 min English</td><td class="who">Martijn</td><td class="eff">1 h</td><td class="eff">Sat evening</td></tr>
+    <tr class="section-row"><td colspan="4">Sun 24 May — video + final assembly</td></tr>
+    <tr><td>Video recording (phone, no professional help)</td><td class="who">Martijn</td><td class="eff">1–2 h</td><td class="eff">Sun morning</td></tr>
+    <tr><td>Upload to SURFDrive · generate download link</td><td class="who">Martijn</td><td class="eff">30 min</td><td class="eff">Sun</td></tr>
+    <tr><td>Iterate Sections 1, 2, 5 against assessment criteria</td><td class="who">Martijn</td><td class="eff">2–3 h</td><td class="eff">Sun</td></tr>
+    <tr><td>Assemble final PDFs of form + LoS</td><td class="who">Martijn</td><td class="eff">1 h</td><td class="eff">Sun evening</td></tr>
+    <tr class="section-row"><td colspan="4">Mon 25 May — submit</td></tr>
+    <tr><td>Final admissibility checklist run</td><td class="who">Martijn</td><td class="eff">30 min</td><td class="eff">Mon morning</td></tr>
+    <tr><td>ISAAC submission</td><td class="who">Martijn</td><td class="eff">30 min</td><td class="eff">Mon midday</td></tr>
+    <tr><td><em>Buffer day: Tue 26 May (deadline 14:00 CEST)</em></td><td class="who">—</td><td class="eff">—</td><td class="eff">if needed</td></tr>
+  </tbody>
+  <tfoot>
+    <tr><td>TOTAL active time on the proposal (if commit)</td><td></td><td class="eff">~22–30 h</td><td class="eff">~5 days</td></tr>
+  </tfoot>
+</table>
+<p style="font-size:12px;color:#666;margin-top:8px;">Pre-commit cost (Tue–Fri) is ~3.5 hours of your time. If GO, the sprint adds ~22–30 hours over Sat–Mon. Hard cutoff: 26 May 14:00 CEST.</p>
+</section>
+
+<!-- ===================== TIMELINE (Gantt) ===================== -->
+<section>
+<h2>Timeline — application to spin-out launch</h2>
+<div class="gantt-wrap">
+<pre class="mermaid">
+gantt
+    dateFormat YYYY-MM-DD
+    axisFormat %b '%y
+    tickInterval 3month
+
+    section This week
+    Prep + 3 conversations          :active, prep, 2026-05-19, 4d
+    Commit / pass                   :milestone, crit, 2026-05-22, 0d
+
+    section Drafting (if commit)
+    Sections + LoS + budget + video :draft, 2026-05-22, 4d
+    Submit via ISAAC                :milestone, crit, 2026-05-25, 0d
+
+    section NWO assessment
+    Admissibility review            :2026-05-26, 90d
+    Interview selection             :2026-09-01, 30d
+    Interviews                      :2026-10-01, 30d
+    Committee recommendation        :2026-11-01, 30d
+    NWO go / no-go                  :milestone, crit, 2026-12-15, 0d
+
+    section Pre-fellowship setup
+    UM appointment + IP + HSAM      :2026-12-16, 75d
+
+    section Fellowship (24 months)
+    Pre-commercial maturation       :active, fel, 2027-03-01, 730d
+    Mid-term evaluation             :milestone, 2028-03-01, 0d
+    Fellowship ends                 :milestone, crit, 2029-02-28, 0d
+
+    section Spin-out
+    Dutch spin-out launch           :2029-03-01, 90d
+</pre>
+</div>
+<p class="gantt-legend">Red diamonds = hard decision points. Highlighted bars = active phases. The 24-month fellowship pre-commercial freeze is the longest commitment.</p>
+</section>
+
+<!-- ===================== EFFORT / LIKELIHOOD / BENEFIT ===================== -->
+<section>
+<h2>Effort · likelihood · benefit — FoI vs alternatives</h2>
+<div class="elb-grid">
+  <div class="elb-card current">
+    <h4>FoI 2026 (current target)</h4>
+    <div class="grant-meta">€210k · 24 months · pre-commercial</div>
+    <div class="elb-row">
+      <div class="label">Effort</div>
+      <div class="val">
+        <div class="elb-bar-track"><div class="elb-bar-fill effort" style="width:85%;"></div></div>
+        High — ~22–30 h over 4 days; coordinated LoS chain; tight admissibility
+      </div>
+    </div>
+    <div class="elb-row">
+      <div class="label">Likelihood</div>
+      <div class="val">
+        <div class="elb-bar-track"><div class="elb-bar-fill likely" style="width:25%;"></div></div>
+        ~10–15% — ~13 awards from ~100+ applications across 5 themes; ~2 per theme reserved
+      </div>
+    </div>
+    <div class="elb-row">
+      <div class="label">Benefit</div>
+      <div class="val">
+        <div class="elb-bar-track"><div class="elb-bar-fill benefit" style="width:80%;"></div></div>
+        2 yrs personal salary + UM institutional anchor + Support Programme + credibility for follow-on grants
+      </div>
+    </div>
+    <div class="elb-verdict">
+      <strong>Net read</strong>
+      Best for spin-out runway IF the 2.5-year pre-commercial freeze is acceptable AND the three tiebreakers land workably.
+    </div>
+  </div>
+
+  <div class="elb-card">
+    <h4>Take-off Phase 1 WO 2026</h4>
+    <div class="grant-meta">€60k · 6 months · commercialization-allowed</div>
+    <div class="elb-row">
+      <div class="label">Effort</div>
+      <div class="val">
+        <div class="elb-bar-track"><div class="elb-bar-fill effort" style="width:35%;"></div></div>
+        Moderate — ~10–15 h; rolling deadline removes time pressure; no LoS chain
+      </div>
+    </div>
+    <div class="elb-row">
+      <div class="label">Likelihood</div>
+      <div class="val">
+        <div class="elb-bar-track"><div class="elb-bar-fill likely" style="width:55%;"></div></div>
+        ~37.5% — 15 of 40 per batch; bar is "feasibility for commercial application"
+      </div>
+    </div>
+    <div class="elb-row">
+      <div class="label">Benefit</div>
+      <div class="val">
+        <div class="elb-bar-track"><div class="elb-bar-fill benefit" style="width:35%;"></div></div>
+        €60k feasibility study; no FTE; allows commercialization framing
+      </div>
+    </div>
+    <div class="elb-verdict">
+      <strong>Net read</strong>
+      Best fit IF Spire wants to go to market within 12 months. Lower effort, higher win rate, smaller money.
+    </div>
+  </div>
+
+  <div class="elb-card">
+    <h4>Preparing for Tomorrow (NWO / TAP)</h4>
+    <div class="grant-meta">€400k consortium · 36 months · academic research</div>
+    <div class="elb-row">
+      <div class="label">Effort</div>
+      <div class="val">
+        <div class="elb-bar-track"><div class="elb-bar-fill effort" style="width:95%;"></div></div>
+        Very high — assemble international SSH consortium, LOI in July, full app October
+      </div>
+    </div>
+    <div class="elb-row">
+      <div class="label">Likelihood</div>
+      <div class="val">
+        <div class="elb-bar-track"><div class="elb-bar-fill likely" style="width:18%;"></div></div>
+        ~10–15% — competitive transnational call; strong consortium fit needed
+      </div>
+    </div>
+    <div class="elb-row">
+      <div class="label">Benefit</div>
+      <div class="val">
+        <div class="elb-bar-track"><div class="elb-bar-fill benefit" style="width:65%;"></div></div>
+        Large research-track funding; multi-PI consortium; closer topical fit ("spatial planning in transition")
+      </div>
+    </div>
+    <div class="elb-verdict">
+      <strong>Net read</strong>
+      Different beast — research consortium, not start-up runway. Parallel via UM if Brounen / Eichholtz see appetite.
+    </div>
+  </div>
+</div>
+<p style="font-size:12px;color:#666;margin-top:10px;">Bars are qualitative — order of magnitude is what matters. <br><strong>If Tiebreaker 1 (no revenue for 2.5 years) lands as NO, Take-off Phase 1 becomes the most rational target.</strong></p>
+</section>
+
+<!-- ===================== APPLICATION FORM STRUCTURE + DOC LINKS ===================== -->
+<section>
+<h2>Application form structure &amp; official documents</h2>
+<p style="font-size:13px;color:#444;margin-bottom:12px;">Hard caps per section. Links below resolve to public NWO sources — shareable.</p>
+<table class="struct-table">
+  <thead><tr><th>Section</th><th>Section title</th><th class="cap">Cap</th></tr></thead>
+  <tbody>
+  <tr><td>1</td><td>Contact details</td><td class="cap">—</td></tr>
+  <tr><td>2</td><td>Project title + theme selection</td><td class="cap">—</td></tr>
+  <tr><td>—</td><td>Summary</td><td class="cap">100 words</td></tr>
+  <tr><td>3</td><td>The idea (criterion 1) — problem/solution + scientific basis + innovation</td><td class="cap">3 pages</td></tr>
+  <tr><td>4</td><td>Societal impact on theme (criterion 2) — vision + intended change + potential</td><td class="cap">3 pages</td></tr>
+  <tr><td>5</td><td>Quality of applicant (criterion 3) — motivation + improvisation</td><td class="cap">2 pages</td></tr>
+  <tr><td>—</td><td>Financial planning + video link</td><td class="cap">end at p.10</td></tr>
+  <tr><td>—</td><td>References</td><td class="cap">1 page</td></tr>
+  <tr><td>—</td><td>Abbreviations and acronyms</td><td class="cap">—</td></tr>
+  </tbody>
+</table>
+
+<div class="doc-links">
+  <div class="doc-group">NWO Faculty of Impact 2026 — official documents</div>
+  <a href="https://www.nwo.nl/en/calls/faculty-of-impact-2026" target="_blank" rel="noopener">Call landing page (English)</a>
+  <a href="https://www.nwo.nl/calls/faculty-of-impact-2026" target="_blank" rel="noopener">Call landing page (Dutch — with downloads)</a>
+  <a href="https://www.nwo.nl/sites/nwo/files/media-files/FoI-2026-Call-for-Proposals-ENG-DEF-UPDATE.pdf" target="_blank" rel="noopener">Full call for proposals (PDF)</a>
+  <a href="https://www.nwo.nl/sites/nwo/files/media-files/foi-2026-aanvraagformulier-def.docx" target="_blank" rel="noopener">Application form template (.docx)</a>
+  <a href="https://www.nwo.nl/sites/nwo/files/media-files/FoI-2026-Budget-formulier-DEF-tarieven.xlsx" target="_blank" rel="noopener">Budget form template (.xlsx)</a>
+  <a href="https://www.nwo.nl/sites/nwo/files/media-files/foi-2026-letter_of_support_supervisor-def.docx" target="_blank" rel="noopener">LoS Supervisor template (.docx)</a>
+  <a href="https://www.nwo.nl/sites/nwo/files/media-files/foi-2026-letter_of_support_director-def.docx" target="_blank" rel="noopener">LoS Director template (.docx)</a>
+  <a href="https://www.nwo.nl/sites/nwo/files/media-files/foi-2026-letter_of_support_kto-def.docx" target="_blank" rel="noopener">LoS KTO template (.docx)</a>
+  <a href="https://www.isaac.nwo.nl/isaac-web/primair-proces/aanvraag?extref=FOI2026" target="_blank" rel="noopener">Submit via ISAAC</a>
+  <a href="https://www.isaac.nwo.nl" target="_blank" rel="noopener">ISAAC login + account creation</a>
+
+  <div class="doc-group">Alternative NWO instruments referenced in this tool</div>
+  <a href="https://www.nwo.nl/en/calls/take-off-phase-1-feasibility-studies-wo-2026" target="_blank" rel="noopener">Take-off Phase 1 – Feasibility Studies WO 2026</a>
+  <a href="https://www.nwo.nl/sites/nwo/files/media-files/Call-for-proposals-Take-off-phase-1-WO-2026_0.pdf" target="_blank" rel="noopener">Take-off Phase 1 — call PDF</a>
+  <a href="https://www.nwo.nl/en/news/call-open-research-on-future-proof-strategies-for-societies-in-transition" target="_blank" rel="noopener">Preparing for Tomorrow — NWO announcement</a>
+  <a href="https://www.transatlanticplatform.com/funding-opportunities/preparing-tomorrow" target="_blank" rel="noopener">Preparing for Tomorrow — Trans-Atlantic Platform</a>
+
+  <div class="doc-group">Faculty of Impact programme info (VU Amsterdam)</div>
+  <a href="https://www.facultyofimpact.nl" target="_blank" rel="noopener">Faculty of Impact programme website</a>
+</div>
+</section>
+
+<footer>
+  Decision tool · last updated 18 May 2026 · external links shareable, internal working drafts live in the local <code>NWO Grant/</code> folder.
+</footer>
+
+</div>
+<script>
+function toggle(el) { el.parentElement.classList.toggle('open'); }
+function tickCountdown() {
+  const deadline = new Date('2026-05-26T14:00:00+02:00');
+  const now = new Date();
+  const ms = deadline - now;
+  const el = document.getElementById('countdown');
+  if (ms <= 0) { el.innerHTML = 'Past deadline'; return; }
+  const days = Math.floor(ms / 86400000);
+  const hours = Math.floor((ms % 86400000) / 3600000);
+  el.innerHTML = days + 'd ' + hours + 'h <small>until 26 May 14:00 CEST</small>';
+}
+tickCountdown();
+setInterval(tickCountdown, 60000);
+
+if (typeof mermaid !== 'undefined') {
+  mermaid.initialize({
+    startOnLoad: true,
+    securityLevel: 'strict',
+    theme: 'default',
+    gantt: {
+      barHeight: 22,
+      barGap: 6,
+      topPadding: 30,
+      leftPadding: 130,
+      fontSize: 12,
+      sectionFontSize: 13,
+      numberSectionStyles: 5
+    }
+  });
+}
+</script>
+</body>
+</html>
